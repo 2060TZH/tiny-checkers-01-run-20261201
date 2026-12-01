@@ -55,7 +55,7 @@ class S(Exception):pass
 def h(v,b):
  a,c,k=v;p=b[a[0]];r=a[0]>>2;w=a[-1]>>2
  return -(10*len(c)+(5 if k else 0)+(w-r if p==1 else r-w if p==3 else 0))
-def q(b,s,a,z):
+def q(b,s,a,z,qq):
  N[0]+=1
  if N[0]>B:raise S
  v=e(b,s)
@@ -63,15 +63,16 @@ def q(b,s,a,z):
  if v>a:a=v
  for w in g(b,s):
   if not w[1]:continue
-  v=-q(y(b,w),1-s,-z,-a)
+  v=-q(y(b,w),1-s,-z,-a,0)
   if v>=z:return z
   if v>a:a=v
  return a
-def f(b,s,d,a,z):
+def f(b,s,d,a,z,qq):
  N[0]+=1
  if N[0]>B:raise S
- if d==0:return q(b,s,a,z)
- k=(bytes(b),s);x=T.get(k)
+ if qq>39:return 0
+ if d==0:return q(b,s,a,z,qq)
+ k=(bytes(b),s,qq) if qq>30 else (bytes(b),s);x=T.get(k)
  if x and x[0]>=d:
   if x[1]==0:return x[2]
   if x[1]==1 and x[2]>a:a=x[2]
@@ -81,7 +82,7 @@ def f(b,s,d,a,z):
  if not o:return -100000-d
  w=-I;l=2;B2=None;M=x[3] if x else None
  for v in sorted(o,key=lambda v:-99999 if v==M else -9999 if v==L.get(d) else h(v,b)):
-  r=-f(y(b,v),1-s,d-1,-z,-a)
+  r=-f(y(b,v),1-s,d-1,-z,-a,0 if v[1] else qq+1)
   if r>w:w=r;B2=v
   if r>a:a=r;l=0
   if a>=z:
@@ -89,7 +90,7 @@ def f(b,s,d,a,z):
    l=1;break
  T[k]=(d,l,w,B2)
  return w
-def K(b,s):
+def K(b,s,qq):
  global B
  o=g(b,s)
  if len(o)==1:return o[0]
@@ -99,7 +100,7 @@ def K(b,s):
   for d in range(1,10):
    a=-I;c=None
    for v in sorted(o,key=lambda v:h(v,b)):
-    w=-f(y(b,v),1-s,d-1,-I,-a)
+    w=-f(y(b,v),1-s,d-1,-I,-a,0 if v[1] else qq+1)
     if w>a:a=w;c=v
    if c:r=c
  except S:pass
@@ -108,7 +109,7 @@ def C(p,L):
  b=[0]*32
  for i,ch in enumerate(p.split()[0]):b[i]={"b":1,"B":2,"w":3,"W":4}.get(ch,0)
  s=0 if p.split()[1]=="b" else 1
- v=K(b,s);t="".join(n(i) for i in v[0])
+ v=K(b,s,int(p.split()[2]));t="".join(n(i) for i in v[0])
  return t if t in L else L[0]
 while True:
  G=P("/game",{})
