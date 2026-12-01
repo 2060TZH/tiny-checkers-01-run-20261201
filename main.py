@@ -50,7 +50,7 @@ def e(b,s):
   else:v=300+c+(2 if 2<=r<=5 else 0)
   t+=v if p<3 else -v
  return t if s==0 else -t
-N=[0];B=20000;T={};I=10**9
+N=[0];B=20000;T={};L={};I=10**9
 class S(Exception):pass
 def h(v,b):
  a,c,k=v;p=b[a[0]];r=a[0]>>2;w=a[-1]>>2
@@ -79,18 +79,22 @@ def f(b,s,d,a,z):
   if a>=z:return x[2]
  o=g(b,s)
  if not o:return -100000-d
- w=-I;l=2;B2=None
- for v in sorted(o,key=lambda v:h(v,b)):
+ w=-I;l=2;B2=None;M=x[3] if x else None
+ for v in sorted(o,key=lambda v:-99999 if v==M else -9999 if v==L.get(d) else h(v,b)):
   r=-f(y(b,v),1-s,d-1,-z,-a)
   if r>w:w=r;B2=v
   if r>a:a=r;l=0
-  if a>=z:l=1;break
+  if a>=z:
+   if not v[1]:L[d]=v
+   l=1;break
  T[k]=(d,l,w,B2)
  return w
 def K(b,s):
+ global B
  o=g(b,s)
  if len(o)==1:return o[0]
- N[0]=0;T.clear();r=o[0]
+ B=24000+(24-sum(1 for p in b if p))*1500
+ N[0]=0;T.clear();L.clear();r=o[0]
  try:
   for d in range(1,10):
    a=-I;c=None
