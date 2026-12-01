@@ -98,10 +98,10 @@ def K(b,s,qq):
  global B
  o=g(b,s)
  if len(o)==1:return o[0]
- B=60000+(24-sum(1 for p in b if p))*3500
+ B=40000+(24-sum(1 for p in b if p))*2500
  N[0]=0;T.clear();L.clear();r=o[0]
  try:
-  for d in range(1,13):
+  for d in range(1,11):
    a=-I;c=None
    for v in sorted(o,key=lambda v:-99999 if v==r else h(v,b)):
     w=-f(y(b,v),1-s,d-1,-I,-a,0 if v[1] else qq+1)
