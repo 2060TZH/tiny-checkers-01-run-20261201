@@ -85,8 +85,10 @@ def f(b,s,d,a,z,qq):
  o=g(b,s)
  if not o:return -100000-d
  w=-I;l=2;B2=None;M=x[3] if x else None
- for v in sorted(o,key=lambda v:-99999 if v==M else -9999 if v==L.get(d) else h(v,b)):
-  r=-f(y(b,v),1-s,d-1,-z,-a,0 if v[1] else qq+1)
+ for j2,v in enumerate(sorted(o,key=lambda v:-99999 if v==M else -9999 if v==L.get(d) else h(v,b))):
+  dd=d-1-(1 if j2>2 and not v[1] and d>2 else 0)
+  r=-f(y(b,v),1-s,dd,-z,-a,0 if v[1] else qq+1)
+  if dd<d-1 and r>a:r=-f(y(b,v),1-s,d-1,-z,-a,0 if v[1] else qq+1)
   if r>w:w=r;B2=v
   if r>a:a=r;l=0
   if a>=z:
